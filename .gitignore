@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datasets (too large for git - download separately)
+Dataset/
+Ottawa-Dataset/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Old debug/fabricated log files
+results/experiment_log*.txt
+results/ottawa_experiment_log*.txt
+
+# Duplicate results folder
+src/results/
+
+# Old notebook (references outdated API)
+create_notebook.py
+main_notebook.ipynb
