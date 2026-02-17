@@ -59,17 +59,26 @@ Metric: **Cut Fraction** = cut_edges / total_edges (not approximation ratio ALG/
 
 | Spec | Detail |
 |------|--------|
-| CPU | Apple M2 (8-core) |
-| RAM | 8 GB |
-| GPU | None (CPU-only) |
-| Python | 3.11 (Anaconda) |
-| ML Framework | scikit-learn 1.5.1 |
-| Peak Memory | ~130 MB (all algorithms simultaneously, measured via `tracemalloc`) |
+| **CPU** | Apple M2 (8-core) |
+| **RAM** | 8 GB |
+| **GPU** | None (CPU-only) |
+| **OS** | macOS (Apple Silicon, ARM64) |
+| **Python** | 3.11 (Anaconda) |
+| **NumPy** | 1.24.3 |
+| **Pandas** | 2.2.2 |
+| **SciPy** | 1.11.1 |
+| **scikit-learn** | 1.5.1 |
+| **Matplotlib** | 3.7.2 |
+| **Seaborn** | 0.12.2 |
 
 All ML oracles use scikit-learn classifiers (no deep learning):
-- SAHO: `GradientBoostingClassifier` + `LogisticRegression`
-- ARSP: Ensemble of `LogisticRegression` + `GradientBoostingClassifier` + `MLPClassifier` (793 parameters, 2 hidden layers)
-- TCAO: `LogisticRegression` + `KMeans`
+- **SAHO**: `GradientBoostingClassifier` (hub) + `LogisticRegression` (peripheral)
+- **ARSP**: Ensemble of `LogisticRegression` + `GradientBoostingClassifier` + `MLPClassifier` with architecture (32, 16), totaling 793 trainable parameters
+- **TCAO**: `LogisticRegression` + `KMeans` clustering
+
+**Time Complexity**: Per-edge inference is O(1) — `LogisticRegression` requires O(d) time where d is fixed feature dimension; `GradientBoostingClassifier` requires O(T·D) where T is number of trees and D is max depth, both fixed hyperparameters.
+
+**Reproducibility**: All experiments use fixed random seeds. Repeated runs produce identical results.
 
 ## Project Structure
 
@@ -106,4 +115,18 @@ python -W ignore experiments.py  # Run 1
 python -W ignore experiments.py  # Run 2 — results should be identical
 ```
 
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Citation
+
+```bibtex
+@article{learning_augmented_maxcut_2026,
+  title={Sparsity-Adaptive and Adversarially-Robust Learning-Augmented MAX-CUT Streaming},
+  author={},
+  journal={arXiv preprint},
+  year={2026}
+}
+```
 
